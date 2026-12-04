@@ -17,6 +17,6 @@ export const CACHE_TTL = {
   countryMetadata: 30 * 24 * 60 * 60 * 1000,
 };
 
-export const UNSPLASH_ACCESS_KEY = "";
+export const UNSPLASH_ACCESS_KEY = "LV65SHq_Esv1sZmhtmChJaO_p1PQN_gPRp-5xZW0uSE";
 export const DEFAULT_BASE_CURRENCY = "XAF";
 export const REGIONS = ["Africa", "Americas", "Asia", "Europe", "Oceania"];
