@@ -1,4 +1,4 @@
-import { API_URLS, CACHE_TTL, UNSPLASH_ACCESS_KEY } from "../config.js";
+import { API_URLS, CACHE_TTL, UNSPLASH_ACCESS_KEY } from "../config.js?unsplash-key-v2";
 import { ApiClient } from "./apiClient.js";
 
 const client = new ApiClient();
