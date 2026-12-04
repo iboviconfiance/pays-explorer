@@ -27,14 +27,16 @@ The source follows the proposal's naming scheme: `js/main.js` initializes the ap
 - Population is refreshed from the World Bank API (2025 indicator values), time zones from the IANA tz database, and driving side from Wikidata. These public endpoints need no API key; their responses are cached locally, and the bundled catalogue remains the fallback if a request fails.
 - ExchangeRate-API supplies indicative currency rates; XAF is the default base currency and can be changed in the converter.
 - Nager.Date supplies public holidays.
-- Wikimedia Commons supplies the country photo gallery without an API key. Each image links to its source and license, and the gallery gracefully handles countries without matching photos.
+- Unsplash is the preferred country photo source when `UNSPLASH_ACCESS_KEY` is set in `js/config.js`; Wikimedia Commons is the automatic no-key fallback when the key is empty, the request fails, or Unsplash rate-limits the app. Images load lazily and each photo includes source and license/attribution links.
+
+Unsplash setup: create an Unsplash API application, then put its Access Key in `UNSPLASH_ACCESS_KEY` in `js/config.js`. **This is a public client-side key:** anyone can see it in the deployed JavaScript. Use only a key whose Unsplash terms allow public browser usage, enable allowed-domain restrictions if available, monitor its quota, and never put a secret key here. For a private key, the app would need a server-side proxy; GitHub Pages alone cannot hide it.
 
 The country directory contains 250 entries and is loaded locally, so the full catalog is available without a country API request. The 12-country sample remains only as a last-resort fallback if the bundled JSON cannot load. Holiday data and rates are cached in local storage (`pe_cache`); personal data uses the `pe_favorites`, `pe_notes`, `pe_recent`, and `pe_settings` keys and stays in this browser.
 
 ## Attributions
 
-Country directory: [mledoze/countries](https://github.com/mledoze/countries). Population: [World Bank Open Data](https://data.worldbank.org/indicator/SP.POP.TOTL). Time zones: [IANA Time Zone Database](https://www.iana.org/time-zones). Driving side: [Wikidata](https://www.wikidata.org/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). Country photos and their per-image licenses: [Wikimedia Commons](https://commons.wikimedia.org/).
+Country directory: [mledoze/countries](https://github.com/mledoze/countries). Population: [World Bank Open Data](https://data.worldbank.org/indicator/SP.POP.TOTL). Time zones: [IANA Time Zone Database](https://www.iana.org/time-zones). Driving side: [Wikidata](https://www.wikidata.org/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). Country photos: [Unsplash](https://unsplash.com/) when configured, otherwise [Wikimedia Commons](https://commons.wikimedia.org/).
 
 ## Deployment
 
-The site is static and can be published with GitHub Pages or another static host. Publish the project root and confirm the host serves `index.html`; no build step is required. The photo gallery requires no browser-exposed API key.
+The site is static and can be published with GitHub Pages or another static host. Publish the project root and confirm the host serves `index.html`; no build step is required. The photo gallery works without a key through Wikimedia Commons.

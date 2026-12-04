@@ -40,5 +40,5 @@ export function countryView(country, { favorites, baseCurrency, notes, holidays 
       <div id="days">${holidayList(holidays, holidayYear, holidayError, upcomingHoliday)}</div>
       <section class="panel notes-panel"><div class="panel-heading"><div><p class="eyebrow">Keep your plans close</p><h2>Trip notes</h2></div></div><label for="trip-note">A reminder for ${escapeHtml(name)}</label><textarea id="trip-note" rows="4" maxlength="1200" placeholder="Visa check, train route, a place to try…" data-trip-note="${escapeHtml(code)}">${escapeHtml(notes[code] || "")}</textarea><p class="data-note">Saved only in this browser.</p></section>
     </div>
-    <div id="photos">${gallery(photos, name)}</div>`;
+    <div id="photos">${gallery(photos, name, flag)}</div>`;
 }

@@ -1,10 +1,47 @@
-import { API_URLS, CACHE_TTL } from "../config.js";
+import { API_URLS, CACHE_TTL, UNSPLASH_ACCESS_KEY } from "../config.js";
 import { ApiClient } from "./apiClient.js";
 
 const client = new ApiClient();
 
 export const photosApi = {
   async searchCountry(countryName) {
+    if (UNSPLASH_ACCESS_KEY) {
+      try {
+        const photos = await searchUnsplash(countryName);
+        if (photos.length) return photos;
+      } catch {
+        // Use the no-key Commons source when Unsplash fails or rate-limits the app.
+      }
+    }
+    return searchCommons(countryName);
+  },
+};
+
+async function searchUnsplash(countryName) {
+  const params = new URLSearchParams({
+    query: `${countryName} landscape`,
+    per_page: "9",
+    orientation: "landscape",
+  });
+  const data = await client.getJson(`${API_URLS.unsplash}/search/photos?${params}`, {
+    cacheKey: `photos:unsplash:${countryName.toLowerCase()}`,
+    ttl: CACHE_TTL.photos,
+    headers: { Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}` },
+  });
+  return (data.results || []).map((photo) => ({
+    id: photo.id,
+    image: photo.urls?.regular,
+    description: photo.alt_description || `${countryName} landscape`,
+    photographer: photo.user?.name || "Unsplash photographer",
+    photographerUrl: withUnsplashAttribution(photo.user?.links?.html),
+    photoUrl: withUnsplashAttribution(photo.links?.html),
+    license: "Unsplash License",
+    licenseUrl: "https://unsplash.com/license",
+    sourceName: "Unsplash",
+  })).filter((photo) => photo.image);
+}
+
+async function searchCommons(countryName) {
     const params = new URLSearchParams({
       action: "query",
       generator: "search",
@@ -41,7 +78,15 @@ export const photosApi = {
         photoUrl: image.descriptionurl,
         license,
         licenseUrl,
+        sourceName: "Wikimedia Commons",
       };
     }).filter(Boolean);
-  },
-};
+}
+
+function withUnsplashAttribution(url) {
+  if (!url) return "https://unsplash.com/?utm_source=pays_explorer&utm_medium=referral";
+  const attributedUrl = new URL(url);
+  attributedUrl.searchParams.set("utm_source", "pays_explorer");
+  attributedUrl.searchParams.set("utm_medium", "referral");
+  return attributedUrl.toString();
+}

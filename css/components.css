@@ -103,6 +103,7 @@
 .gallery-empty { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--sand); color: var(--muted); }
 .gallery-empty > span { flex: 0 0 auto; color: var(--ocean); }
 .gallery-empty p { max-width: 600px; margin: 0; font-size: .85rem; line-height: 1.6; }
+.gallery-empty .gallery-flag-fallback { width: min(280px, 55%); max-height: 150px; object-fit: contain; background: white; }
 .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 130px; gap: .5rem; }
 .photo-tile { position: relative; overflow: hidden; margin: 0; background: var(--sand); }
 .photo-feature { grid-row: span 2; grid-column: span 2; }
