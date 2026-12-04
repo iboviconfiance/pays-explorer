@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d4e89">
+    <meta name="description" content="Explore country facts, exchange rates, public holidays, and travel notes with PaysExplorer.">
+    <title>PaysExplorer | The world, one country at a time</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="./assets/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="./assets/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/animations.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="PaysExplorer home">
+          <img src="./assets/icon.svg" alt="" width="38" height="38">
+          <span>Pays<span class="brand-accent">Explorer</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#home" data-nav="home">Explore</a>
+          <a href="#favorites" data-nav="favorites">Favorites <span class="nav-count" data-favorite-count>0</span></a>
+          <a href="#compare" data-nav="compare">Compare</a>
+        </nav>
+        <button class="icon-button menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle>
+          <span aria-hidden="true">☰</span>
+        </button>
+      </header>
+      <main id="view" class="view" tabindex="-1" aria-live="polite">
+        <div class="initial-state" role="status">Preparing your atlas…</div>
+      </main>
+      <footer class="site-footer">
+        <span>Independent country guides for the curious.</span>
+        <span>Data: REST Countries · ExchangeRate-API · Nager.Date</span>
+      </footer>
+      <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

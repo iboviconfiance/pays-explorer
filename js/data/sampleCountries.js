@@ -1,0 +1,31 @@
+const makeCountry = (cca2, cca3, name, officialName, capital, region, subregion, population, currency, language, callingCode, drivingSide, area) => ({
+  cca2,
+  cca3,
+  name: { common: name, official: officialName },
+  capital: [capital],
+  region,
+  subregion,
+  population,
+  area,
+  currencies: { [currency]: { name: currency, symbol: currency } },
+  languages: { [language.toLowerCase().replaceAll(" ", "")]: language },
+  timezones: ["UTC"],
+  idd: { root: `+${callingCode}`, suffixes: [""] },
+  car: { side: drivingSide, signs: [] },
+  flags: { svg: `https://flagcdn.com/${cca2.toLowerCase()}.svg`, alt: `${name} flag` },
+});
+
+export const SAMPLE_COUNTRIES = [
+  makeCountry("CM", "CMR", "Cameroon", "Republic of Cameroon", "Yaounde", "Africa", "Middle Africa", 27914536, "XAF", "French", "237", "right", 475442),
+  makeCountry("FR", "FRA", "France", "French Republic", "Paris", "Europe", "Western Europe", 68426100, "EUR", "French", "33", "right", 643801),
+  makeCountry("JP", "JPN", "Japan", "Japan", "Tokyo", "Asia", "Eastern Asia", 125124989, "JPY", "Japanese", "81", "left", 377975),
+  makeCountry("BR", "BRA", "Brazil", "Federative Republic of Brazil", "Brasilia", "Americas", "South America", 203080756, "BRL", "Portuguese", "55", "right", 8515767),
+  makeCountry("KE", "KEN", "Kenya", "Republic of Kenya", "Nairobi", "Africa", "Eastern Africa", 55100586, "KES", "Swahili", "254", "left", 580367),
+  makeCountry("CA", "CAN", "Canada", "Canada", "Ottawa", "Americas", "North America", 40097761, "CAD", "English", "1", "right", 9984670),
+  makeCountry("IN", "IND", "India", "Republic of India", "New Delhi", "Asia", "Southern Asia", 1428627663, "INR", "Hindi", "91", "left", 3287263),
+  makeCountry("AU", "AUS", "Australia", "Commonwealth of Australia", "Canberra", "Oceania", "Australia and New Zealand", 26439111, "AUD", "English", "61", "left", 7692024),
+  makeCountry("MA", "MAR", "Morocco", "Kingdom of Morocco", "Rabat", "Africa", "Northern Africa", 37457971, "MAD", "Arabic", "212", "right", 446550),
+  makeCountry("IS", "ISL", "Iceland", "Iceland", "Reykjavik", "Europe", "Northern Europe", 393349, "ISK", "Icelandic", "354", "right", 103000),
+  makeCountry("MX", "MEX", "Mexico", "United Mexican States", "Mexico City", "Americas", "Central America", 129739759, "MXN", "Spanish", "52", "right", 1964375),
+  makeCountry("ZA", "ZAF", "South Africa", "Republic of South Africa", "Pretoria", "Africa", "Southern Africa", 60414495, "ZAR", "Zulu", "27", "left", 1221037),
+];

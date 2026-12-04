@@ -1,0 +1,13 @@
+{
+  "name": "pays-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint js",
+    "serve": "node server.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  }
+}
