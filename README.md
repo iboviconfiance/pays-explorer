@@ -26,16 +26,14 @@ The source follows the proposal's naming scheme: `js/main.js` initializes the ap
 - The bundled `js/data/countries.json` directory supplies 250 country and territory entries from the public `mledoze/countries` dataset. REST Countries v3.1 has been deprecated; the replacement v5 requires an API key and an origin allowlist, so the app does not depend on it to browse the world directory. The bundled source does not include every dynamic field, so missing values are labeled rather than guessed.
 - ExchangeRate-API supplies indicative currency rates; XAF is the default base currency and can be changed in the converter.
 - Nager.Date supplies public holidays.
-- Unsplash is an optional photo enrichment. The application still works without it, using country flags in the profile instead.
-
-To enable Unsplash, set `UNSPLASH_ACCESS_KEY` in the existing `js/config.local.js` file. This file is ignored by Git. A browser-only application cannot truly keep a key secret; use restricted permissions and modest request volume, or proxy requests through a server for production.
+- Wikimedia Commons supplies the country photo gallery without an API key. Each image links to its source and license, and the gallery gracefully handles countries without matching photos.
 
 The country directory contains 250 entries and is loaded locally, so the full catalog is available without a country API request. The 12-country sample remains only as a last-resort fallback if the bundled JSON cannot load. Holiday data and rates are cached in local storage (`pe_cache`); personal data uses the `pe_favorites`, `pe_notes`, `pe_recent`, and `pe_settings` keys and stays in this browser.
 
 ## Attributions
 
-Country directory: [mledoze/countries](https://github.com/mledoze/countries), with REST Countries API history at [restcountries.com](https://restcountries.com/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). If Unsplash is enabled, each photo links to the photographer and image source in the gallery.
+Country directory: [mledoze/countries](https://github.com/mledoze/countries), with REST Countries API history at [restcountries.com](https://restcountries.com/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). Country photos and their per-image licenses: [Wikimedia Commons](https://commons.wikimedia.org/).
 
 ## Deployment
 
-The site is static and can be published with GitHub Pages or another static host. Publish the project root and confirm the host serves `index.html`; no build step is required. Do not commit `js/config.local.js` or a production API key.
+The site is static and can be published with GitHub Pages or another static host. Publish the project root and confirm the host serves `index.html`; no build step is required. The photo gallery requires no browser-exposed API key.

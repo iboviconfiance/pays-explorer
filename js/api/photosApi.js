@@ -1,24 +1,47 @@
-import { API_URLS, CACHE_TTL, UNSPLASH_ACCESS_KEY } from "../config.js";
+import { API_URLS, CACHE_TTL } from "../config.js";
 import { ApiClient } from "./apiClient.js";
 
 const client = new ApiClient();
 
 export const photosApi = {
   async searchCountry(countryName) {
-    if (!UNSPLASH_ACCESS_KEY) return [];
-    const query = encodeURIComponent(`${countryName} landscape`);
-    const data = await client.getJson(`${API_URLS.unsplash}/search/photos?query=${query}&per_page=9&orientation=landscape`, {
-      cacheKey: `photos:${countryName.toLowerCase()}`,
-      ttl: CACHE_TTL.photos,
-      headers: { Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}` },
+    const params = new URLSearchParams({
+      action: "query",
+      generator: "search",
+      gsrsearch: `intitle:${countryName} landscape filetype:bitmap`,
+      gsrnamespace: "6",
+      gsrlimit: "9",
+      prop: "imageinfo",
+      iiprop: "url|extmetadata",
+      iiurlwidth: "1200",
+      format: "json",
+      origin: "*",
     });
-    return (data.results || []).map((photo) => ({
-      id: photo.id,
-      image: photo.urls?.regular,
-      description: photo.alt_description || `${countryName} landscape`,
-      photographer: photo.user?.name || "Unsplash photographer",
-      photographerUrl: photo.user?.links?.html || "https://unsplash.com",
-      photoUrl: photo.links?.html || "https://unsplash.com",
-    })).filter((photo) => photo.image);
+    const data = await client.getJson(`${API_URLS.commons}?${params}`, {
+      cacheKey: `photos:commons:${countryName.toLowerCase()}`,
+      ttl: CACHE_TTL.photos,
+    });
+    const pages = Object.values(data.query?.pages || {});
+    return pages.map((page) => {
+      const image = page.imageinfo?.[0];
+      if (!image?.thumburl) return null;
+      const metadata = image.extmetadata || {};
+      const artistMarkup = metadata.Artist?.value || metadata.Credit?.value || "Unknown author";
+      const artist = new DOMParser().parseFromString(artistMarkup, "text/html").body.textContent.trim();
+      const license = metadata.LicenseShortName?.value || "See source license";
+      const licenseUrl = metadata.LicenseUrl?.value || image.descriptionurl;
+      return {
+        id: page.pageid,
+        image: image.thumburl,
+        description: metadata.ImageDescription?.value
+          ? new DOMParser().parseFromString(metadata.ImageDescription.value, "text/html").body.textContent.trim()
+          : page.title.replace(/^File:/, "").replace(/\.[^.]+$/, ""),
+        photographer: artist || "Unknown author",
+        photographerUrl: image.descriptionurl,
+        photoUrl: image.descriptionurl,
+        license,
+        licenseUrl,
+      };
+    }).filter(Boolean);
   },
 };
