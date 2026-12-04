@@ -23,7 +23,8 @@ The source follows the proposal's naming scheme: `js/main.js` initializes the ap
 
 ## Data services
 
-- The bundled `js/data/countries.json` directory supplies 250 country and territory entries from the public `mledoze/countries` dataset. REST Countries v3.1 has been deprecated; the replacement v5 requires an API key and an origin allowlist, so the app does not depend on it to browse the world directory. The bundled source does not include every dynamic field, so missing values are labeled rather than guessed.
+- The bundled `js/data/countries.json` directory supplies 250 country and territory entries from the public `mledoze/countries` dataset. REST Countries v3.1 has been deprecated; its replacement v5 requires an API key and an origin allowlist, so the app does not depend on it for the directory.
+- Population is refreshed from the World Bank API (2025 indicator values), time zones from the IANA tz database, and driving side from Wikidata. These public endpoints need no API key; their responses are cached locally, and the bundled catalogue remains the fallback if a request fails.
 - ExchangeRate-API supplies indicative currency rates; XAF is the default base currency and can be changed in the converter.
 - Nager.Date supplies public holidays.
 - Wikimedia Commons supplies the country photo gallery without an API key. Each image links to its source and license, and the gallery gracefully handles countries without matching photos.
@@ -32,7 +33,7 @@ The country directory contains 250 entries and is loaded locally, so the full ca
 
 ## Attributions
 
-Country directory: [mledoze/countries](https://github.com/mledoze/countries), with REST Countries API history at [restcountries.com](https://restcountries.com/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). Country photos and their per-image licenses: [Wikimedia Commons](https://commons.wikimedia.org/).
+Country directory: [mledoze/countries](https://github.com/mledoze/countries). Population: [World Bank Open Data](https://data.worldbank.org/indicator/SP.POP.TOTL). Time zones: [IANA Time Zone Database](https://www.iana.org/time-zones). Driving side: [Wikidata](https://www.wikidata.org/). Exchange rates: [ExchangeRate-API](https://www.exchangerate-api.com/). Public holidays: [Nager.Date](https://date.nager.at/). Country flags: [FlagCDN](https://flagcdn.com/). Country photos and their per-image licenses: [Wikimedia Commons](https://commons.wikimedia.org/).
 
 ## Deployment
 

@@ -17,7 +17,7 @@ export function countryView(country, { favorites, baseCurrency, notes, holidays 
     ["Official name", country.name?.official || name],
     ["Capital", countryCapital(country)],
     ["Region", country.subregion ? `${country.region} · ${country.subregion}` : country.region || "Not listed"],
-    ["Population", country.population ? formatNumber(country.population) : "Not listed"],
+    [`Population${country.populationYear ? ` (${country.populationYear})` : ""}`, country.population ? formatNumber(country.population) : "Not listed"],
     ["Area", country.area ? `${formatNumber(country.area)} km²` : "Not listed"],
     ["Languages", languages],
     ["Currency", currency.code ? `${currency.name} (${currency.code})` : currency.name],
